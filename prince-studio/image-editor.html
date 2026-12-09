@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince Studio — Image Editor</title>
+  <link rel="stylesheet" href="image-editor.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="studio.html" class="brand">Prince Studio</a>
+  <div class="topbar-right">
+    <span class="top-label">Image Editor</span>
+    <a href="studio.html" class="back-link">Workspace</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="editor">
+    <div class="toolbar">
+      <label class="upload-btn">
+        <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Upload Image or PDF</span>
+      </label>
+      <button id="undoAction" class="secondary-btn" disabled>Undo</button>
+      <button id="undoErase" class="secondary-btn" disabled>Reset</button>
+      <div id="pdfPager" class="pdf-pager hidden">
+        <button id="prevPage" type="button">Prev</button>
+        <span id="pageInfo">Page 1 / 1</span>
+        <button id="nextPage" type="button">Next</button>
+      </div>
+    </div>
+
+    <div class="editor-layout">
+      <section class="canvas-panel">
+        <div class="canvas-heading">
+          <strong>Canvas</strong>
+          <span id="imageDimensions">No file loaded</span>
+        </div>
+
+        <div class="canvas-area" id="canvasArea">
+          <div class="empty-state" id="emptyState">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <h3>No file open</h3>
+            <p>Select an image or PDF, or drop a file here.</p>
+          </div>
+
+          <div class="canvas-stage hidden" id="canvasStage">
+            <canvas id="editorCanvas"></canvas>
+            <div id="cropOverlay" class="crop-overlay hidden">
+              <div id="cropBox" class="crop-box"></div>
+            </div>
+            <div id="magicOverlay" class="crop-overlay hidden">
+              <div id="magicBox" class="magic-box"></div>
+            </div>
+            <div id="textPreview" class="text-preview hidden"></div>
+          </div>
+        </div>
+
+        <p class="hint" id="canvasHint">Upload a photo or PDF to begin editing.</p>
+      </section>
+
+      <aside class="tools-panel">
+        <h3>Tools</h3>
+
+        <div class="tool-section">
+          <h4>Transform</h4>
+          <div class="button-grid">
+            <button id="rotateLeft">Rotate Left</button>
+            <button id="rotateRight">Rotate Right</button>
+            <button id="flipH">Flip Horizontal</button>
+            <button id="flipV">Flip Vertical</button>
+          </div>
+        </div>
+
+        <div class="tool-section">
+          <h4>Crop</h4>
+          <button id="cropToggle" class="wide-btn">Select Crop Area</button>
+          <div class="preset-row">
+            <button type="button" class="mini-btn" data-crop-ratio="1">1:1</button>
+            <button type="button" class="mini-btn" data-crop-ratio="1.777">16:9</button>
+            <button type="button" class="mini-btn" data-crop-ratio="0.8">4:5</button>
+          </div>
+          <div id="cropActions" class="button-grid hidden" style="margin-top:8px;">
+            <button id="applyCrop" class="primary-btn">Apply Crop</button>
+            <button id="cancelCrop">Cancel</button>
+          </div>
+          <details class="advanced-box">
+            <summary>Exact Coordinates</summary>
+            <div class="input-grid" style="margin-top:8px;">
+              <label>X <input type="number" id="cropX" min="0" value="0"></label>
+              <label>Y <input type="number" id="cropY" min="0" value="0"></label>
+              <label>Width <input type="number" id="cropW" min="1" value="0"></label>
+              <label>Height <input type="number" id="cropH" min="1" value="0"></label>
+            </div>
+          </details>
+        </div>
+
+        <div class="tool-section">
+          <h4>Adjustments</h4>
+          <div class="preset-row">
+            <button type="button" class="mini-btn" data-filter="normal">Normal</button>
+            <button type="button" class="mini-btn" data-filter="bright">Bright</button>
+            <button type="button" class="mini-btn" data-filter="vivid">Vivid</button>
+            <button type="button" class="mini-btn" data-filter="bw">B&amp;W</button>
+          </div>
+          <label class="range-control">
+            Brightness <output id="brightnessValue">100%</output>
+            <input type="range" id="brightness" min="20" max="200" value="100">
+          </label>
+          <label class="range-control">
+            Contrast <output id="contrastValue">100%</output>
+            <input type="range" id="contrast" min="20" max="200" value="100">
+          </label>
+          <label class="range-control">
+            Saturation <output id="saturationValue">100%</output>
+            <input type="range" id="saturation" min="0" max="200" value="100">
+          </label>
+        </div>
+
+        <div class="tool-section">
+          <h4>Eraser &amp; Text Replace</h4>
+          <p class="small-note">Drag over text to remove it cleanly, or paint manually.</p>
+          <button id="magicSelectToggle" class="wide-btn primary-btn">Select Area to Remove Text</button>
+          <button id="eraserToggle" class="wide-btn">Smart Brush Eraser</button>
+          <button id="ultraRemoverToggle" class="wide-btn">Ultra Remover (Transparent)</button>
+          <label class="range-control">
+            Brush Size <output id="brushValue">25 px</output>
+            <input type="range" id="brushSize" min="5" max="120" value="25">
+          </label>
+        </div>
+
+        <div class="tool-section">
+          <h4>Text Overlay</h4>
+          <input type="text" id="overlayText" placeholder="Enter text to preview...">
+          <p class="small-note" style="margin:6px 0 0;">Drag text directly on the canvas to position.</p>
+          <label class="range-control">
+            Size <output id="textSizeValue">36 px</output>
+            <input type="range" id="textSize" min="10" max="120" value="36">
+          </label>
+          <div class="color-row">
+            <label for="textColor">Color</label>
+            <input type="color" id="textColor" value="#ffffff">
+          </div>
+          <button id="addText" class="wide-btn primary-btn">Stamp Text</button>
+        </div>
+
+        <div class="tool-section">
+          <h4>Resize</h4>
+          <div class="preset-row">
+            <button type="button" class="mini-btn" data-resize="0.5">50%</button>
+            <button type="button" class="mini-btn" data-resize="0.75">75%</button>
+            <button type="button" class="mini-btn" data-resize="1280">1280px</button>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="lockAspect" checked>
+            Lock aspect ratio
+          </label>
+          <div class="input-grid">
+            <label>Width <input type="number" id="resizeW" min="1" value="0"></label>
+            <label>Height <input type="number" id="resizeH" min="1" value="0"></label>
+          </div>
+          <button id="applyResize" class="wide-btn">Apply Resize</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="export-panel">
+      <h3>Export</h3>
+      <div class="export-grid">
+        <label>
+          Format
+          <select id="exportFormat">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </label>
+        <label>
+          Quality
+          <select id="exportQuality">
+            <option value="0.5">50% — Small</option>
+            <option value="0.7">70% — Balanced</option>
+            <option value="0.85" selected>85% — High</option>
+            <option value="0.95">95% — Maximum</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="export-actions">
+        <button id="downloadImage" class="primary-btn">Download Image</button>
+        <button id="saveImage" class="secondary-btn">Save to Local Storage</button>
+      </div>
+      <p id="status" class="status">Ready.</p>
+    </section>
+  </section>
+</main>
+
+<div id="processing" class="processing hidden">
+  <div class="processing-card">
+    <div class="spinner"></div>
+    <h2>Processing</h2>
+    <p id="processingMessage">Preparing image...</p>
+    <div class="progress-track"><div id="progressBar"></div></div>
+  </div>
+</div>
+
+<script src="image-editor.js"></script>
+</body>
+</html>

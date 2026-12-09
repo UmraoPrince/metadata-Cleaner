@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince Studio — Background Remover</title>
+  <link rel="stylesheet" href="ai-tools.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="studio.html" class="brand">Prince Studio</a>
+    <a href="image-editor.html" class="back-link">Image Editor</a>
+  </header>
+
+  <main class="workspace">
+    <section class="intro">
+      <h1>Background Remover</h1>
+      <p>Sample a background colour from an image and export a transparent PNG.</p>
+    </section>
+
+    <section class="editor-layout">
+      <aside class="panel">
+        <h2>Source Image</h2>
+        <label class="upload-area">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <strong>Choose an image</strong>
+          <small>PNG, JPG or WebP up to 20 MB</small>
+          <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp">
+        </label>
+
+        <div class="tool-section">
+          <h2>Colour Removal</h2>
+          <p class="hint">Click a background pixel in the preview, then adjust tolerance.</p>
+
+          <button id="sampleBtn" class="secondary-btn" disabled>Pick Background Colour</button>
+
+          <div class="colour-row">
+            <span>Selected</span>
+            <span id="selectedColour" class="colour-preview"></span>
+            <span id="colourCode">None</span>
+          </div>
+
+          <label for="tolerance">Tolerance: <strong id="toleranceValue">35</strong></label>
+          <input type="range" id="tolerance" min="5" max="150" value="35" disabled>
+
+          <button id="removeBtn" class="primary-btn" disabled>Remove Selected Colour</button>
+          <button id="resetBtn" class="secondary-btn" disabled>Reset Image</button>
+        </div>
+
+        <div class="tool-section">
+          <h2>Remote AI Service</h2>
+          <label for="aiPrompt">Edit prompt</label>
+          <textarea id="aiPrompt" placeholder="Example: Replace the background with a neutral studio backdrop"></textarea>
+
+          <button id="magicEditBtn" class="secondary-btn">Magic Edit</button>
+          <button id="magicExpandBtn" class="secondary-btn">Magic Expand</button>
+          <p class="hint">Requires an external AI provider endpoint.</p>
+        </div>
+
+        <button id="downloadBtn" class="download-btn" disabled>Download Transparent PNG</button>
+      </aside>
+
+      <section class="preview-panel">
+        <div class="preview-heading">
+          <h2>Preview</h2>
+          <span id="status">Waiting for image</span>
+        </div>
+
+        <div class="canvas-area">
+          <canvas id="previewCanvas"></canvas>
+          <div id="emptyState">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <strong>No image loaded</strong>
+            <p>Upload a PNG, JPG, or WebP file to start.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="processingOverlay" class="processing-overlay">
+    <div class="processing-card">
+      <div class="spinner"></div>
+      <h2>Processing</h2>
+      <p id="processingMessage">Updating image...</p>
+    </div>
+  </div>
+
+  <script src="ai-tools.js"></script>
+</body>
+</html>

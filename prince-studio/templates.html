@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince Studio — Templates</title>
+  <link rel="stylesheet" href="templates.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="studio.html" class="brand">Prince Studio</a>
+  <div class="topbar-right">
+    <a href="studio.html" class="back-link">Workspace</a>
+    <a href="pdf-studio/pdf-studio.html" class="back-link">PDF Studio</a>
+  </div>
+</header>
+
+<main class="workspace">
+  <section class="intro">
+    <h1>Templates &amp; Layouts</h1>
+    <p>Start from a layout or compose elements directly on the 900 × 600 canvas.</p>
+  </section>
+
+  <section class="template-section">
+    <h2>Templates</h2>
+    <div id="templateGallery" class="template-gallery"></div>
+  </section>
+
+  <section class="editor">
+    <aside class="sidebar">
+      <h2>Elements</h2>
+
+      <div class="tool-group">
+        <h3>Text</h3>
+        <button id="addHeading">+ Heading</button>
+        <button id="addText">+ Body Text</button>
+      </div>
+
+      <div class="tool-group">
+        <h3>Shapes</h3>
+        <button id="addRectangle">Rectangle</button>
+        <button id="addCircle">Circle</button>
+        <button id="addLine">Line</button>
+      </div>
+
+      <div class="tool-group">
+        <h3>Symbols</h3>
+        <button id="addStar">Star (★)</button>
+        <button id="addHeart">Heart (♥)</button>
+        <button id="addSparkle">Sparkle (✦)</button>
+      </div>
+
+      <div class="tool-group">
+        <h3>Image</h3>
+        <label class="upload-control">
+          + Upload Image
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+      </div>
+
+      <div class="tool-group">
+        <h3>History</h3>
+        <div class="button-row">
+          <button id="undoBtn">Undo</button>
+          <button id="redoBtn">Redo</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <h3>Layers</h3>
+        <div id="layersList" class="layers-list"></div>
+        <div class="button-row">
+          <button id="forwardBtn">Forward</button>
+          <button id="backwardBtn">Backward</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="design-area">
+      <div class="design-toolbar">
+        <span id="designStatus">Untitled design</span>
+        <div class="button-row">
+          <button id="deleteBtn" class="danger">Delete</button>
+          <button id="exportPng">PNG</button>
+          <button id="exportJpg">JPEG</button>
+          <button id="exportPdf" class="primary">PDF</button>
+        </div>
+      </div>
+
+      <div class="canvas-scroll">
+        <div id="designCanvas" class="design-canvas">
+          <div class="canvas-empty" id="canvasEmpty">
+            Choose a template or add an element
+          </div>
+        </div>
+      </div>
+
+      <section class="properties">
+        <h3>Selected Element</h3>
+        <div class="property-grid">
+          <label>
+            Text
+            <input id="elementText" type="text" placeholder="Element text">
+          </label>
+          <label>
+            Font size
+            <input id="fontSize" type="number" min="8" max="160" value="36">
+          </label>
+          <label>
+            Colour
+            <input id="elementColor" type="color" value="#243b64">
+          </label>
+          <label>
+            Background
+            <input id="elementBackground" type="color" value="#ffffff">
+          </label>
+          <label>
+            Width
+            <input id="elementWidth" type="number" min="10" max="900">
+          </label>
+          <label>
+            Height
+            <input id="elementHeight" type="number" min="10" max="600">
+          </label>
+        </div>
+        <button id="applyProperties" class="primary">Apply Changes</button>
+      </section>
+    </section>
+  </section>
+</main>
+
+<script src="modules/template-data.js"></script>
+<script src="modules/design-canvas.js"></script>
+<script src="modules/design-elements.js"></script>
+<script src="modules/design-layers.js"></script>
+<script src="modules/design-history.js"></script>
+<script src="modules/design-export.js"></script>
+<script src="templates.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Studio | Premium Editor</title>
+
+<!-- PDF preview and image editing libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">PRINCE <span>STUDIO</span></div>
+  <div class="nav-tag">PREMIUM FILE WORKSPACE</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <h1>Create with <span>Prince Studio</span></h1>
+  <p>Your personal workspace for PDF and image editing.</p>
+</section>
+
+<div class="panel">
+
+  <div class="tabs">
+    <button class="tab active" data-mode="image">🖼 Image Editor</button>
+    <button class="tab" data-mode="pdf">📄 PDF Studio</button>
+  </div>
+
+  <div class="workspace">
+    <section>
+      <label class="upload" id="dropArea">
+        <input type="file" id="fileInput" accept="image/*">
+        <div id="uploadContent">
+          <div class="upload-icon">☁️</div>
+          <h3>Upload your file</h3>
+          <p>Choose an image or drag it here</p>
+          <p class="muted">Your authorized files only</p>
+        </div>
+      </label>
+
+      <div class="preview" id="preview">
+        <img id="imagePreview" alt="Image preview">
+        <canvas id="pdfCanvas" class="hidden"></canvas>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="rotateImage()">↻ Rotate</button>
+        <button class="btn" onclick="resetImage()">Reset</button>
+        <button class="btn primary" onclick="downloadFile()">↓ Download</button>
+      </div>
+
+      <div class="status" id="status">Ready to edit your file.</div>
+    </section>
+
+    <aside class="controls panel">
+      <h3 style="margin:0">Editing Tools</h3>
+
+      <div class="control" id="brightnessControl">
+        <label>Brightness</label>
+        <input type="range" id="brightness" min="0" max="200" value="100">
+      </div>
+
+      <div class="control" id="contrastControl">
+        <label>Contrast</label>
+        <input type="range" id="contrast" min="0" max="200" value="100">
+      </div>
+
+      <div class="control" id="watermarkControl">
+        <label>Add your own watermark</label>
+        <input type="text" id="watermarkText" placeholder="Prince Studio">
+        <button class="btn" style="margin-top:9px;width:100%"
+          onclick="applyWatermark()">Add Watermark</button>
+      </div>
+
+      <div class="control hidden" id="pdfControls">
+        <label>PDF page</label>
+        <div id="pdfInfo" class="muted">No PDF loaded</div>
+        <button class="btn" onclick="previousPage()">← Previous</button>
+        <button class="btn" onclick="nextPage()">Next →</button>
+      </div>
+
+      <div class="control">
+        <label>File Information</label>
+        <div class="muted" id="fileInfo">No file selected</div>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer class="footer">
+  © 2026 Prince Studio · Designed for your creative workflow.
+</footer>
+
+<div id="processing">
+  <div class="process-card">
+    <div class="spinner"></div>
+    <h2>Prince Studio</h2>
+    <p id="processMessage">Prince is preparing your file...</p>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="muted">Please wait while your file is processed.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
