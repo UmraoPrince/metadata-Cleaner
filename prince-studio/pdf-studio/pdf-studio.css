@@ -576,18 +576,44 @@ button:disabled {
 
 @media (max-width: 850px) {
   .topbar { padding: 0 16px; }
-  .editor-layout { grid-template-columns: 1fr; }
-  .viewer-scroll { min-height: 400px; padding: 12px; }
-  .viewer-heading { align-items: flex-start; flex-direction: column; }
+  .editor-layout { grid-template-columns: 1fr; gap: 12px; }
+  .viewer-panel {
+    order: -1;
+    position: sticky;
+    top: 58px;
+    z-index: 8;
+    background: rgba(252, 250, 245, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .viewer-scroll { min-height: 240px; max-height: 46vh; padding: 10px; }
+  .viewer-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .sidebar h2, .notice { display: none; }
+  .sidebar {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tool-card {
+    flex: 0 0 175px;
+    margin-bottom: 0;
+    scroll-snap-align: start;
+    min-height: 64px;
+  }
+  button, .upload-btn { min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .inline-text-input, .inline-format-bar select, .inline-format-bar input[type="number"] { font-size: 16px; }
 }
 
 @media (max-width: 520px) {
   .topbar { padding: 0 14px; }
   .top-label { display: none; }
-  .workspace { width: 96%; margin: 14px auto; }
-  .toolbar { padding: 10px; gap: 6px; }
-  .toolbar button, .upload-btn { flex: 1 1 auto; }
+  .workspace { width: 96%; margin: 10px auto calc(18px + env(safe-area-inset-bottom)); }
+  .toolbar { padding: 8px; gap: 6px; }
+  .toolbar button, .upload-btn { flex: 1 1 30%; font-size: 11px; padding: 8px; }
   .inline-format-bar { flex-wrap: wrap; max-width: calc(100vw - 44px); justify-content: center; }
-  .modal-card { padding: 14px; }
-  .pages-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .modal-card { padding: 14px; max-height: 92vh; }
+  .pages-grid { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
 }

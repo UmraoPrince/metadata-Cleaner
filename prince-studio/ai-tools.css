@@ -338,14 +338,28 @@ canvas {
 
 @media (max-width: 850px) {
   .topbar { padding: 0 16px; }
-  .workspace { width: 96%; margin: 20px auto; }
-  .editor-layout { grid-template-columns: 1fr; }
-  .preview-panel { min-height: 360px; }
-  .canvas-area { min-height: 300px; }
+  .workspace { width: 96%; margin: 16px auto; }
+  .editor-layout { grid-template-columns: 1fr; gap: 14px; }
+  .preview-panel {
+    order: -1;
+    position: sticky;
+    top: 58px;
+    z-index: 8;
+    min-height: 0;
+    background: rgba(252, 250, 245, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .canvas-area { min-height: 210px; max-height: 38vh; }
+  canvas { max-height: 34vh; }
+  button { min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  textarea { font-size: 16px; }
+  input[type="range"] { height: 28px; }
 }
 
 @media (max-width: 520px) {
   .topbar { padding: 0 14px; }
-  .panel, .preview-panel { padding: 14px; }
-  .canvas-area { min-height: 240px; padding: 10px; }
+  .workspace { margin: 12px auto calc(18px + env(safe-area-inset-bottom)); }
+  .panel, .preview-panel { padding: 12px; }
+  .canvas-area { min-height: 190px; max-height: 34vh; padding: 8px; }
 }

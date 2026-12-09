@@ -430,21 +430,36 @@ input[type="color"] {
 
 @media (max-width: 850px) {
   .topbar { padding: 0 16px; }
-  .container { padding: 16px; }
-  .editor { padding: 14px; }
-  .editor-layout { grid-template-columns: 1fr; }
+  .container { padding: 14px; }
+  .editor { padding: 12px; }
+  .editor-layout { grid-template-columns: 1fr; gap: 12px; }
+  .canvas-panel {
+    position: sticky;
+    top: 58px;
+    z-index: 8;
+    background: rgba(252, 250, 245, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(28, 30, 33, 0.08);
+  }
   .tools-panel { max-height: none; }
-  .canvas-area { min-height: 300px; }
+  .canvas-area { min-height: 220px; max-height: 40vh; }
+  #editorCanvas { max-height: 36vh; }
+  button, .upload-btn { min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  input[type="number"], input[type="text"], select { font-size: 16px; min-height: 42px; }
+  input[type="range"] { height: 28px; }
 }
 
 @media (max-width: 520px) {
   .topbar { padding: 0 14px; }
   .top-label { display: none; }
-  .container { padding: 12px 10px; }
+  .container { padding: 10px 8px calc(18px + env(safe-area-inset-bottom)); }
   .editor { padding: 10px; }
-  .toolbar button, .upload-btn { flex: 1 1 auto; }
+  .toolbar { gap: 6px; margin-bottom: 12px; padding-bottom: 10px; }
+  .toolbar button, .upload-btn { flex: 1 1 45%; }
   .pdf-pager { width: 100%; justify-content: center; margin-left: 0; }
-  .canvas-area { min-height: 240px; padding: 8px; }
+  .canvas-area { min-height: 200px; max-height: 36vh; padding: 8px; }
+  #editorCanvas { max-height: 32vh; }
   .export-grid { grid-template-columns: 1fr; }
   .export-actions button { width: 100%; }
 }

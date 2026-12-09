@@ -365,19 +365,32 @@ button { cursor: pointer; }
 
 @media (max-width: 900px) {
   .topbar { padding: 0 16px; }
-  .editor { grid-template-columns: 1fr; }
+  .template-gallery {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .template-card { flex: 0 0 145px; scroll-snap-align: start; }
+  .editor { grid-template-columns: 1fr; gap: 12px; }
+  .design-area { order: -1; }
   .sidebar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .sidebar h2 { grid-column: 1 / -1; }
+  button, .upload-control { min-height: 42px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .property-grid input { font-size: 16px; min-height: 42px; }
 }
 
 @media (max-width: 550px) {
   .topbar { padding: 0 14px; }
-  .workspace { width: 96%; margin: 16px auto; }
+  .workspace { width: 96%; margin: 14px auto calc(18px + env(safe-area-inset-bottom)); }
   .sidebar { grid-template-columns: 1fr; }
   .design-area, .sidebar, .properties { padding: 12px; }
   .canvas-scroll { padding: 8px; }
+  .design-toolbar .button-row { width: 100%; }
 }
