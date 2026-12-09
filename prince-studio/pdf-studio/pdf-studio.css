@@ -614,6 +614,7 @@ button:disabled {
   .toolbar { padding: 8px; gap: 6px; }
   .toolbar button, .upload-btn { flex: 1 1 30%; font-size: 11px; padding: 8px; }
   .inline-format-bar { flex-wrap: wrap; max-width: calc(100vw - 44px); justify-content: center; }
+  .inline-text-input { max-width: calc(100vw - 60px); }
   .modal-card { padding: 14px; max-height: 92vh; }
   .pages-grid { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
 }

@@ -35,6 +35,7 @@ const redactionTools = createRedactionTools({
 });
 
 const signatureTools = createSignatureTools(redactionTools);
+redactionTools.setTool("text");
 
 const annotationTools = createAnnotationTools({
   getCurrentPage: () => viewer.getCurrentPage()
@@ -294,15 +295,24 @@ $("inlineTextInput").addEventListener("keydown", event => {
   }
 });
 
-// Tool selection
+// Tool selection (click active tool again to unselect)
 document.querySelectorAll(".tool-card").forEach(card => {
   card.addEventListener("click", () => {
+    const wasActive = card.classList.contains("active");
+
     document.querySelectorAll(".tool-card").forEach(item => {
       item.classList.remove("active");
     });
 
-    card.classList.add("active");
     closeInlineEditor();
+
+    if (wasActive) {
+      redactionTools.setTool(null);
+      $("status").textContent = "Tool unselected — tap a tool to edit, or scroll the PDF.";
+      return;
+    }
+
+    card.classList.add("active");
 
     const tool = card.dataset.tool;
 

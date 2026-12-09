@@ -9,13 +9,21 @@ window.PrincePDFModules.createRedactionTools = function createRedactionTools({
   onTextBoxSelect = () => {}
 }) {
   const marks = {};
-  let selectedTool = "redact";
+  let selectedTool = "text";
 
   let drawing = false;
   let start = null;
   let activeBox = null;
 
   function setTool(tool) {
+    if (tool === null) {
+      selectedTool = null;
+      layer.style.cursor = "default";
+      layer.style.pointerEvents = "none";
+      layer.style.touchAction = "auto";
+      return;
+    }
+
     const allowed = ["redact", "whiteout", "signature", "highlight", "text"];
 
     if (!allowed.includes(tool)) {
@@ -24,6 +32,8 @@ window.PrincePDFModules.createRedactionTools = function createRedactionTools({
 
     selectedTool = tool;
     layer.style.cursor = tool === "text" ? "text" : "crosshair";
+    layer.style.pointerEvents = "auto";
+    layer.style.touchAction = "none";
   }
 
   function sampleSurroundingColor(mark) {
@@ -163,7 +173,7 @@ window.PrincePDFModules.createRedactionTools = function createRedactionTools({
   }
 
   layer.addEventListener("pointerdown", event => {
-    if (drawing) return;
+    if (drawing || !selectedTool) return;
 
     event.preventDefault();
     const pos = getPosition(event);
