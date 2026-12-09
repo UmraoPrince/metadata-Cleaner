@@ -432,23 +432,78 @@ button:disabled {
   color: var(--muted);
   text-align: center;
   margin: auto;
-  padding: 60px 10px;
+  padding: 32px 24px;
 }
 
-#emptyState svg {
-  color: #9ca3af;
-  margin-bottom: 8px;
+.workspace-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 420px);
+  background: rgba(252, 250, 245, 0.88);
+  border: 2px dashed var(--border-strong);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.workspace-dropzone:hover,
+.workspace-dropzone:focus-visible,
+.viewer-scroll.drag-over .workspace-dropzone {
+  border-color: var(--accent);
+  background: rgba(239, 246, 255, 0.92);
+  transform: translateY(-1px);
+}
+
+.viewer-scroll.drag-over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -4px;
+}
+
+.dropzone-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(27, 77, 126, 0.1);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.workspace-upload-cta {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  min-height: 42px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(27, 77, 126, 0.22);
+}
+
+.workspace-dropzone:hover .workspace-upload-cta {
+  background: var(--accent-hover);
 }
 
 #emptyState strong {
   display: block;
   color: var(--text);
-  font-size: 14px;
+  font-size: 16px;
 }
 
 #emptyState p {
-  font-size: 12px;
-  margin-top: 4px;
+  font-size: 13px;
+  margin-top: 2px;
+  line-height: 1.5;
 }
 
 #processingOverlay {

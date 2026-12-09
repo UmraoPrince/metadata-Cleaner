@@ -26,14 +26,11 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_PIXELS = 40000000;
 
 // Upload image
-imageInput.addEventListener("change", function () {
-  const file = this.files[0];
-
+function loadImageFromFile(file) {
   if (!file) return;
 
   if (file.size > MAX_FILE_SIZE) {
     alert("Image must be smaller than 20 MB.");
-    this.value = "";
     return;
   }
 
@@ -83,7 +80,30 @@ imageInput.addEventListener("change", function () {
   };
 
   image.src = imageURL;
+}
+
+imageInput.addEventListener("change", function () {
+  const file = this.files[0];
+  this.value = "";
+  loadImageFromFile(file);
 });
+
+const canvasArea = document.getElementById("canvasArea");
+if (canvasArea) {
+  canvasArea.addEventListener("dragover", function (event) {
+    event.preventDefault();
+    canvasArea.classList.add("drag-over");
+  });
+  canvasArea.addEventListener("dragleave", function () {
+    canvasArea.classList.remove("drag-over");
+  });
+  canvasArea.addEventListener("drop", function (event) {
+    event.preventDefault();
+    canvasArea.classList.remove("drag-over");
+    const file = event.dataTransfer?.files?.[0];
+    if (file) loadImageFromFile(file);
+  });
+}
 
 // Pick a colour from the image
 sampleBtn.addEventListener("click", function () {

@@ -88,11 +88,8 @@ const annotationTools = createAnnotationTools({
 
 const textTools = createPDFTextTools(viewer);
 
-// Upload
-$("pdfInput").addEventListener("change", async event => {
-  const file = event.target.files[0];
-  event.target.value = "";
-
+// Upload & Dropzone
+async function handlePdfUpload(file) {
   if (!file) return;
 
   showProcessing("Loading PDF...");
@@ -121,7 +118,30 @@ $("pdfInput").addEventListener("change", async event => {
   } finally {
     hideProcessing();
   }
+}
+
+$("pdfInput").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  await handlePdfUpload(file);
 });
+
+const viewerScroll = document.querySelector(".viewer-scroll");
+if (viewerScroll) {
+  viewerScroll.addEventListener("dragover", event => {
+    event.preventDefault();
+    viewerScroll.classList.add("drag-over");
+  });
+  viewerScroll.addEventListener("dragleave", () => {
+    viewerScroll.classList.remove("drag-over");
+  });
+  viewerScroll.addEventListener("drop", async event => {
+    event.preventDefault();
+    viewerScroll.classList.remove("drag-over");
+    const file = event.dataTransfer?.files?.[0];
+    if (file) await handlePdfUpload(file);
+  });
+}
 
 // Page navigation
 async function navigate(page) {
