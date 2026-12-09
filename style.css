@@ -27,6 +27,7 @@ body {
   color: var(--text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   min-height: 100vh;
+  overflow-x: hidden;
   line-height: 1.5;
 }
 
@@ -136,10 +137,19 @@ body {
 
 .results.visible { display: grid; }
 
-@media (max-width: 640px) {
-  .topbar { padding: 0 16px; }
-  .container { padding: 24px 16px; }
+@media (max-width: 768px) {
+  .topbar { padding: 0 20px; }
+  .container { padding: 28px 16px; }
   .results.visible { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .topbar { padding: 0 14px; gap: 8px; }
+  .brand { font-size: 14px; }
+  .hero-studio-btn { padding: 6px 10px; font-size: 12px; }
+  .intro h1 { font-size: 20px; }
+  .card { padding: 14px; }
+  .dropzone { padding: 26px 14px; }
 }
 
 .imgbox img {

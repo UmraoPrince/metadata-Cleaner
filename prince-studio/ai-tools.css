@@ -27,6 +27,7 @@ body {
   background-attachment: fixed;
   color: var(--text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
   line-height: 1.5;
 }
 
@@ -331,8 +332,20 @@ canvas {
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
+@media (max-width: 1024px) {
+  .editor-layout { grid-template-columns: 280px minmax(0, 1fr); }
+}
+
 @media (max-width: 850px) {
+  .topbar { padding: 0 16px; }
+  .workspace { width: 96%; margin: 20px auto; }
   .editor-layout { grid-template-columns: 1fr; }
-  .preview-panel { min-height: 380px; }
-  .canvas-area { min-height: 320px; }
+  .preview-panel { min-height: 360px; }
+  .canvas-area { min-height: 300px; }
+}
+
+@media (max-width: 520px) {
+  .topbar { padding: 0 14px; }
+  .panel, .preview-panel { padding: 14px; }
+  .canvas-area { min-height: 240px; padding: 10px; }
 }

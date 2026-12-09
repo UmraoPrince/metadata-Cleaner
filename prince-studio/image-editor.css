@@ -24,6 +24,7 @@ body {
     var(--bg);
   background-attachment: fixed;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
   line-height: 1.5;
 }
 
@@ -422,9 +423,28 @@ input[type="color"] {
 .progress-track { height: 5px; background: var(--surface-subtle); border-radius: 4px; overflow: hidden; }
 #progressBar { width: 0; height: 100%; background: var(--accent); }
 
+@media (max-width: 1080px) {
+  .container { padding: 20px; }
+  .editor-layout { grid-template-columns: minmax(0, 1fr) 280px; }
+}
+
 @media (max-width: 850px) {
+  .topbar { padding: 0 16px; }
   .container { padding: 16px; }
+  .editor { padding: 14px; }
   .editor-layout { grid-template-columns: 1fr; }
   .tools-panel { max-height: none; }
-  .canvas-area { min-height: 280px; }
+  .canvas-area { min-height: 300px; }
+}
+
+@media (max-width: 520px) {
+  .topbar { padding: 0 14px; }
+  .top-label { display: none; }
+  .container { padding: 12px 10px; }
+  .editor { padding: 10px; }
+  .toolbar button, .upload-btn { flex: 1 1 auto; }
+  .pdf-pager { width: 100%; justify-content: center; margin-left: 0; }
+  .canvas-area { min-height: 240px; padding: 8px; }
+  .export-grid { grid-template-columns: 1fr; }
+  .export-actions button { width: 100%; }
 }

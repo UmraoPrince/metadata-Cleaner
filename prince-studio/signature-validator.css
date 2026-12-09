@@ -27,6 +27,7 @@ body {
     background-attachment: fixed;
     color: var(--text);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
     line-height: 1.5;
 }
 
@@ -314,12 +315,17 @@ body {
     display: none !important;
 }
 
-@media (max-width: 600px) {
-    .topbar {
-        padding: 0 16px;
-    }
+@media (max-width: 768px) {
+    .topbar { padding: 0 20px; }
+    .container { margin: 28px auto; }
+}
 
-    .details {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 600px) {
+    .topbar { padding: 0 14px; }
+    .container { margin: 20px auto; }
+    .upload-card, .signature-card { padding: 16px; }
+    .upload-controls { flex-direction: column; }
+    .upload-button, .validate-button { width: 100%; }
+    .result-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .details { grid-template-columns: 1fr; }
 }
