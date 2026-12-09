@@ -171,8 +171,22 @@ button.active-tool {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 13px;
+}
+
+.zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zoom-controls button {
+  padding: 4px 9px;
+  min-height: 28px;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .canvas-heading span {
@@ -200,8 +214,17 @@ button.active-tool {
   overflow: auto;
   border-radius: 6px;
   border: 1px solid var(--border);
-  touch-action: none;
+  touch-action: pan-x pan-y;
   padding: 12px;
+}
+
+.canvas-stage.zoomed {
+  margin: auto;
+}
+
+#editorCanvas.zoomed-canvas {
+  max-width: none !important;
+  max-height: none !important;
 }
 
 .canvas-area.drag-over {

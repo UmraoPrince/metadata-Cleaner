@@ -225,8 +225,49 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   margin-bottom: 12px;
+}
+
+.viewer-heading h2 {
+  margin-bottom: 0;
+}
+
+.viewer-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px;
+}
+
+.zoom-controls button {
+  padding: 4px 8px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+}
+
+.zoom-controls button:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+#pdfZoomResetBtn {
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 #status {
@@ -246,6 +287,12 @@ button:disabled {
   background: #e9ecf1;
   border: 1px solid var(--border);
   border-radius: 6px;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.viewer-scroll.zoomed {
+  justify-content: flex-start;
 }
 
 #pageContainer {
@@ -253,12 +300,18 @@ button:disabled {
   display: none;
   line-height: 0;
   max-width: 100%;
+  flex: 0 0 auto;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+#pageContainer.zoomed {
+  max-width: none;
 }
 
 #pdfCanvas {
   display: block;
-  max-width: 100%;
+  width: 100%;
+  max-width: none;
   height: auto;
   background: #ffffff;
 }
@@ -587,7 +640,9 @@ button:disabled {
     -webkit-backdrop-filter: blur(12px);
   }
   .viewer-scroll { min-height: 240px; max-height: 46vh; padding: 10px; }
-  .viewer-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .viewer-heading { align-items: center; flex-direction: row; justify-content: space-between; gap: 8px; }
+  .viewer-meta { width: 100%; justify-content: space-between; }
+  .zoom-controls button { min-height: 36px; min-width: 36px; }
   .sidebar h2, .notice { display: none; }
   .sidebar {
     display: flex;

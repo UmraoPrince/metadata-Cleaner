@@ -42,6 +42,49 @@ let textDragOffset = { x: 0, y: 0 };
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const MAX_PIXELS = 40000000;
 
+let viewZoom = 1;
+
+function applyCanvasZoom() {
+  const stage = $("canvasStage");
+  if (!hasDocumentLoaded() || viewZoom === 1) {
+    viewZoom = 1;
+    stage.classList.remove("zoomed");
+    canvas.classList.remove("zoomed-canvas");
+    canvas.style.width = "";
+    canvas.style.height = "";
+    $("zoomResetBtn").textContent = "100%";
+  } else {
+    const areaW = Math.max(220, $("canvasArea").clientWidth - 28);
+    const fitScale = Math.min(1, areaW / canvas.width);
+    const targetW = Math.round(canvas.width * fitScale * viewZoom);
+    const targetH = Math.round(canvas.height * fitScale * viewZoom);
+    stage.classList.add("zoomed");
+    canvas.classList.add("zoomed-canvas");
+    canvas.style.width = targetW + "px";
+    canvas.style.height = targetH + "px";
+    $("zoomResetBtn").textContent = Math.round(viewZoom * 100) + "%";
+  }
+  updateTextPreview();
+}
+
+$("zoomInBtn").addEventListener("click", () => {
+  if (!requireImage()) return;
+  viewZoom = Math.min(3, +(viewZoom + 0.25).toFixed(2));
+  applyCanvasZoom();
+});
+
+$("zoomOutBtn").addEventListener("click", () => {
+  if (!requireImage()) return;
+  viewZoom = Math.max(0.5, +(viewZoom - 0.25).toFixed(2));
+  applyCanvasZoom();
+});
+
+$("zoomResetBtn").addEventListener("click", () => {
+  if (!requireImage()) return;
+  viewZoom = 1;
+  applyCanvasZoom();
+});
+
 function setStatus(message) {
   $("status").textContent = message;
 }
@@ -128,6 +171,8 @@ function drawOriginal() {
 
   history = [];
   redoHistory = [];
+  viewZoom = 1;
+  applyCanvasZoom();
   exitCropMode();
   exitMagicSelectMode();
   setEraser(false);
@@ -186,6 +231,8 @@ async function renderPdfPage(num) {
 
     history = [];
     redoHistory = [];
+    viewZoom = 1;
+    applyCanvasZoom();
     exitCropMode();
     exitMagicSelectMode();
     setEraser(false);

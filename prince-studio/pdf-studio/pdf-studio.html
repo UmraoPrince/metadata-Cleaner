@@ -76,7 +76,14 @@
     <section class="viewer-panel">
       <div class="viewer-heading">
         <h2>Document</h2>
-        <span id="status">Select a PDF file to begin</span>
+        <div class="viewer-meta">
+          <span id="status">Select a PDF file to begin</span>
+          <div class="zoom-controls" aria-label="PDF zoom controls">
+            <button id="pdfZoomOutBtn" type="button" title="Zoom out">−</button>
+            <button id="pdfZoomResetBtn" type="button" title="Reset zoom">100%</button>
+            <button id="pdfZoomInBtn" type="button" title="Zoom in">+</button>
+          </div>
+        </div>
       </div>
 
       <div class="viewer-scroll">

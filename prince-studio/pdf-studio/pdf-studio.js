@@ -18,6 +18,51 @@ const canvas = $("pdfCanvas");
 const layer = $("selectionLayer");
 
 let originalFile = null;
+let pdfZoom = 1;
+
+function applyPdfZoom() {
+  const container = $("pageContainer");
+  const scrollWrap = document.querySelector(".viewer-scroll");
+  $("pdfZoomResetBtn").textContent = `${Math.round(pdfZoom * 100)}%`;
+
+  if (!canvas.width || !canvas.height || container.style.display === "none") {
+    container.classList.remove("zoomed");
+    if (scrollWrap) scrollWrap.classList.remove("zoomed");
+    return;
+  }
+
+  const availW = Math.max(200, (scrollWrap ? scrollWrap.clientWidth : 800) - 28);
+  const fitScale = Math.min(1, availW / canvas.width);
+  const targetW = Math.max(120, Math.round(canvas.width * fitScale * pdfZoom));
+
+  container.style.width = `${targetW}px`;
+  container.classList.toggle("zoomed", pdfZoom > 1);
+  if (scrollWrap) {
+    scrollWrap.classList.toggle("zoomed", targetW > availW);
+  }
+  redactionTools.renderPage();
+}
+
+$("pdfZoomInBtn").addEventListener("click", () => {
+  pdfZoom = Math.min(3, Math.round((pdfZoom + 0.25) * 100) / 100);
+  applyPdfZoom();
+});
+
+$("pdfZoomOutBtn").addEventListener("click", () => {
+  pdfZoom = Math.max(0.5, Math.round((pdfZoom - 0.25) * 100) / 100);
+  applyPdfZoom();
+});
+
+$("pdfZoomResetBtn").addEventListener("click", () => {
+  pdfZoom = 1;
+  applyPdfZoom();
+});
+
+window.addEventListener("resize", () => {
+  if (viewer.getDocument()) {
+    applyPdfZoom();
+  }
+});
 
 const viewer = createPDFViewer({
   canvas,
@@ -59,6 +104,8 @@ $("pdfInput").addEventListener("change", async event => {
 
     $("emptyState").style.display = "none";
     $("pageContainer").style.display = "block";
+    pdfZoom = 1;
+    applyPdfZoom();
 
     $("rotateBtn").disabled = false;
     $("previousBtn").disabled = false;
@@ -80,7 +127,7 @@ $("pdfInput").addEventListener("change", async event => {
 async function navigate(page) {
   const result = await viewer.render(page);
 
-  redactionTools.renderPage();
+  applyPdfZoom();
 
   $("pageInfo").textContent =
     `Page ${result.pageNumber} / ${result.pageCount}`;
@@ -110,7 +157,7 @@ $("nextBtn").addEventListener("click", async () => {
 // Rotate current page
 $("rotateBtn").addEventListener("click", async () => {
   await viewer.rotateCurrentPage(90);
-  redactionTools.renderPage();
+  applyPdfZoom();
   $("status").textContent = "Page rotated";
 });
 
@@ -438,6 +485,8 @@ async function loadUpdatedPdfBytes(bytes, filename) {
 
   $("emptyState").style.display = "none";
   $("pageContainer").style.display = "block";
+  pdfZoom = 1;
+  applyPdfZoom();
   $("rotateBtn").disabled = false;
   $("previousBtn").disabled = false;
   $("nextBtn").disabled = false;
